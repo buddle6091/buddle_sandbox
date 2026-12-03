@@ -32,6 +32,9 @@ src/blog/editor/     노션식 에디터(Tiptap 3). **꺼 둔 상태가 기본**
                      켜는 조건: BLOG_EDITOR_ENABLED=true + 세션 user id === BLOG_OWNER_USER_ID(세션은 OAuth 연동 전까지 null).
                      로컬에서 보기: BLOG_EDITOR_DEV_BYPASS=1 (NODE_ENV=production 이면 무시). 에디터 번들은 /write 에서만 dynamic import(ssr:false).
                      초안은 지금 IndexedDB(EditorStore 인터페이스) — Supabase 를 붙이면 구현체만 바꾼다.
+src/blog/comments/   익명 댓글. 브라우저 → /api/posts/[slug]/comments · /api/comments/[id] → Supabase RPC.
+                     env(SUPABASE_URL · SUPABASE_SECRET_KEY · COMMENT_IP_SALT)가 없으면 API 503 + UI 「댓글은 곧 열려요」.
+                     규칙(레이트리밋 · 잠금 · 답글 깊이)은 SQL 에만 있다 — 여기서 다시 구현하지 않는다. 켜는 절차는 supabase/README.md
 src/shell/           세 라우트 공통 — palette-items(⌘K 항목) · clipboard. 조립은 app/command-palette.tsx
 tests/setup.ts       jsdom 폴리필
 ```
